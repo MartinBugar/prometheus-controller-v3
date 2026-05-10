@@ -1,4 +1,4 @@
-# MARTYX Tank Controller
+# Prometheus Controller V3
 
 Handheld RC controller firmware for a custom tank receiver, running on an
 Arduino Mega 2560 with an nRF24L01 radio link, two analog joysticks, four
