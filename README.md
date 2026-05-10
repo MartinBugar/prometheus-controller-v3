@@ -42,9 +42,6 @@ matching tank receiver firmware lives in a separate project.
 | 4 × stick switch      | 2-pin SPST, indicator LED on a separate pin        |
 | Battery               | Whatever powers your Mega cleanly (USB / Li-ion)   |
 
-For the schematic of the controller PCB used here, see
-[`schema/ArduinoRcModule.kicad_sch`](schema/ArduinoRcModule.kicad_sch).
-
 ### Pin assignments (Arduino Mega 2560)
 
 ```
@@ -318,11 +315,9 @@ is broken.
 
 ```
 .
-├── Ovladanie.ino           # Firmware (single sketch file)
-├── README.md               # This file
-├── .gitignore
-└── schema/
-    └── ArduinoRcModule.kicad_sch   # Controller PCB schematic
+├── Ovladanie.ino   # Firmware (single sketch file)
+├── README.md       # This file
+└── .gitignore
 ```
 
 ---

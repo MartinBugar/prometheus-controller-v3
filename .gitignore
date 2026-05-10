@@ -31,3 +31,6 @@ fp-info-cache
 
 # Old hardware revisions (out of date)
 CONTROLLER_PROMETHEUS_V3/
+
+# Hardware schematics are kept locally only, not in the repo.
+schema/
