@@ -53,7 +53,7 @@
 // Bump this whenever you flash a meaningful change so you can tell at a
 // glance what the controller is running.
 // =============================================================================
-#define FW_VERSION  "PRMTS2026FW1A1"
+#define FW_VERSION  "PRMTS2026FW1A2"
 
 
 // =============================================================================
@@ -930,12 +930,24 @@ void updateLcd() {
 // =============================================================================
 // RADIO TX  +  link-OK tracking
 // =============================================================================
+// Throw away the telemetry the tank attaches to its ACKs. Three unread
+// answers fill the RX FIFO of the radio and block the link.
+void drainAckPayloads() {
+  byte buf[32];
+  while (radio.available()) {
+    byte len = radio.getDynamicPayloadSize();
+    if (len == 0) break;            // corrupt packet, already flushed
+    radio.read(buf, len);
+  }
+}
+
 void sendDataAndUpdateLink() {
   if (!radioReady) {
     linkOk = false;
     return;
   }
   bool acked = radio.write(&data, sizeof(Signal));
+  drainAckPayloads();
   if (acked) lastSuccessfulSendMs = millis();
   linkOk = (millis() - lastSuccessfulSendMs < LINK_TIMEOUT_MS);
 }
@@ -1014,6 +1026,7 @@ void debugPingTank() {
   neutral.frontLights = 0;
   neutral.rearLights  = 0;
   bool acked = radio.write(&neutral, sizeof(neutral));
+  drainAckPayloads();
   if (acked) {
     lastSuccessfulSendMs = millis();
     debugAckCount++;
@@ -1230,6 +1243,10 @@ void setup() {
     radio.setPALevel (RADIO_PA_LEVEL);
     radio.setDataRate(RADIO_DATA_RATE);
     radio.setChannel (RADIO_CHANNEL);
+    // The tank answers every packet with telemetry (ACK payload). That only
+    // works when BOTH sides have dynamic payloads and ACK payloads enabled.
+    radio.enableDynamicPayloads();
+    radio.enableAckPayload();
     radio.openWritingPipe(modePipes[highlightedMode]);
     radio.stopListening();
   }
